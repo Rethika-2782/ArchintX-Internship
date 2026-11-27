@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quad Setup Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: a beginner's guide — tabs for "everyone", "your job" and "finish line"; every step shows the exact taps for a computer and for the Android app side by side. */
+:root {
+  --bg: #f6f7f9; --surface: #ffffff; --ink: #16181d; --muted: #5b6070; --line: #e2e5ea;
+  --accent: #ea580c; --accent-ink: #ffffff; --accent-soft: #fff1e8;
+  --warn: #92400e; --warn-bg: #fef3c7; --done: #15803d; --key-bg: #eef1f6; --key-ink: #1f2a44;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg:#0f1117; --surface:#171a22; --ink:#eef0f4; --muted:#a2a8b8; --line:#2a2f3b;
+    --accent:#fb923c; --accent-ink:#1a0d03; --accent-soft:#2a1a0f; --warn:#fcd34d; --warn-bg:#3a2a08; --done:#4ade80;
+    --key-bg:#252b38; --key-ink:#dbe4ff; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 920px; margin: 0 auto; padding-block: 32px 64px; display: grid; gap: 24px; }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; line-height: 1.15; text-wrap: balance; }
+h1 { font-size: clamp(30px, 6vw, 46px); font-weight: 800; }
+h1 span { color: var(--accent); }
+p { margin: 0; }
+.lede { color: var(--muted); font-size: 17px; max-width: 46em; margin-top: 10px; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; position: sticky; top: env(safe-area-inset-top, 0px); background: var(--bg); padding-block: 10px; z-index: 5; }
+.tabs button { font: inherit; font-weight: 600; border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 9px 16px; border-radius: 999px; cursor: pointer; }
+.tabs button[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.panel { display: grid; gap: 16px; }
+.panel-head { display: grid; gap: 6px; }
+.panel-head h2 { font-size: 28px; }
+.panel-head p { color: var(--muted); }
+.progress { font-size: 13px; color: var(--muted); }
+.progress b { color: var(--done); }
+
+.step { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; display: grid; gap: 12px; }
+.step-top { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 12px; align-items: start; }
+.step-top input { width: 20px; height: 20px; margin-top: 3px; accent-color: var(--accent); }
+.step h3 { font-size: 18px; font-weight: 600; }
+.step .why { font-size: 14px; color: var(--muted); margin-top: 2px; }
+.step.done h3 { text-decoration: line-through; color: var(--muted); }
+.num { color: var(--accent); font-family: var(--font-display); margin-right: 6px; }
+
+.how { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+.how > div { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; min-width: 0; }
+.how h4 { margin: 0 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.how ol, .step ul { margin: 0; padding-left: 20px; display: grid; gap: 5px; }
+.btn { display: inline-block; background: var(--key-bg); color: var(--key-ink); font-weight: 600; font-size: 13px; padding: 1px 8px; border-radius: 6px; border: 1px solid var(--line); white-space: nowrap; }
+.note { background: var(--warn-bg); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: 14px; }
+.tip { background: var(--accent-soft); border-radius: 10px; padding: 10px 12px; font-size: 14px; }
+code { font-size: 13px; background: var(--accent-soft); padding: 1px 6px; border-radius: 6px; }
+
+.who { display: grid; gap: 4px; }
+.who-label { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
+.team-title { font-size: 20px; margin-top: 8px; }
+
+.timeline { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; }
+.timeline div { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.timeline b { display: block; font-family: var(--font-display); font-size: 16px; color: var(--accent); }
+.timeline small { color: var(--muted); }
+
+.foot { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 16px; }
+@media (max-width: 720px) { .how, .timeline { grid-template-columns: minmax(0,1fr); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">ArchintX · Quad</p>
+  <h1>Let's get our college ready on <span>Quad</span></h1>
+  <p class="lede">New to the app? Follow this page step by step. Every step shows exactly what to tap on a <b>computer</b> and in the <b>Android app</b>. Grey boxes like <span class="btn">this</span> are the buttons you'll see on screen. Tick each step when you finish it.</p>
+</header>
+
+<section class="timeline" aria-label="Plan">
+  <div><b>Day 1</b><small>Everyone creates an account. Admin team joins. Details team collects info.</small></div>
+  <div><b>Day 2</b><small>Ranjith finishes College setup and says "go".</small></div>
+  <div><b>Day 3</b><small>All other students join. Courses and rooms go in.</small></div>
+  <div><b>Day 4+</b><small>Posts, study groups, projects, invites. Check the finish line.</small></div>
+</section>
+
+<nav class="tabs" role="tablist" aria-label="Sections">
+  <button role="tab" id="t-all" aria-controls="p-all" aria-selected="true">1 · Everyone</button>
+  <button role="tab" id="t-job" aria-controls="p-job" aria-selected="false">2 · Your job</button>
+  <button role="tab" id="t-ready" aria-controls="p-ready" aria-selected="false">3 · Finish line</button>
+</nav>
+
+<!-- ============ EVERYONE ============ -->
+<section class="panel" id="p-all" role="tabpanel" aria-labelledby="t-all">
+  <div class="panel-head"><h2>Every student does these steps</h2><p>All nine of us, plus every classmate we invite later.</p><p class="progress" data-progress></p></div>
+
+  <div class="step" data-id="a1"><div class="step-top"><input type="checkbox" id="a1" aria-label="Done"><div>
+    <h3><span class="num">1</span>Create your ArchintX account</h3><p class="why">Day 1. Takes about 3 minutes.</p></div></div>
+    <div class="how">
+      <div><h4>On a computer</h4><ol>
+        <li>Open <code>app.archintx.com</code> and choose sign up.</li>
+        <li>Type your email → <span class="btn">Verify</span>.</li>
+        <li>Open your email, copy the 6-digit code into "6-digit code" → <span class="btn">Confirm code</span>.</li>
+        <li>Choose a password, type it twice → <span class="btn">Continue</span>.</li>
+        <li>First name, last name, username, phone → <span class="btn">Continue</span>.</li>
+        <li>Pick a few interests, tick "I agree to the Terms…" → <span class="btn">Create account</span>.</li>
+      </ol></div>
+      <div><h4>In the Android app</h4><ol>
+        <li>Open the ArchintX app and choose sign up.</li>
+        <li>Type your email → <span class="btn">Verify</span>.</li>
+        <li>Type the 6-digit code from your email → <span class="btn">Confirm code</span>.</li>
+        <li>Password → <span class="btn">Continue</span>; your name and details → <span class="btn">Continue</span>.</li>
+        <li>Tick "I agree to the Terms and Privacy Policy" → <span class="btn">Create account</span>.</li>
+      </ol></div>
+    </div>
+    <p class="note">If you see <b>"Pending Approval"</b> or "Your account is under review", your account is waiting for the ArchintX team. Tell Ranjith in the group and wait. Didn't get the code? Check spam, then tap <span class="btn">Resend code</span>.</p>
+  </div>
+
+  <div class="step" data-id="a2"><div class="step-top"><input type="checkbox" id="a2" aria-label="Done"><div>
+    <h3><span class="num">2</span>Sign in and finish the welcome screens</h3><p class="why">The app asks a few questions the first time.</p></div></div>
+    <div class="how">
+      <div><h4>On a computer</h4><ol>
+        <li>Type your email and password → <span class="btn">Sign in</span>.</li>
+        <li>Welcome screen → <span class="btn">Get started</span>.</li>
+        <li>Answer the goal questions with <span class="btn">Next</span> / <span class="btn">Continue</span>. You can tap "Skip this step".</li>
+        <li>Pick interests → <span class="btn">Continue</span>, then finish the last screens.</li>
+      </ol></div>
+      <div><h4>In the Android app</h4><ol>
+        <li><span class="btn">Sign in</span> with your email and password.</li>
+        <li><span class="btn">Get started</span> → answer or "Skip this step" → <span class="btn">Continue</span>.</li>
+        <li>On "Your first step is picked" you can tap "I'll explore on my own".</li>
+      </ol></div>
+    </div>
+  </div>
+
+  <div class="step" data-id="a3"><div class="step-top"><input type="checkbox" id="a3" aria-label="Done"><div>
+    <h3><span class="num">3</span>Open Quad</h3><p class="why">Quad lives under Campus.</p></div></div>
+    <div class="how">
+      <div><h4>On a computer</h4><ol>
+        <li>In the menu on the left, click <span class="btn">Campus</span>.</li>
+        <li>At the top, make sure <span class="btn">Quad</span> is selected (not Atlas).</li>
+      </ol></div>
+      <div><h4>In the Android app</h4><ol>
+        <li>In the bottom bar, tap <span class="btn">More</span>.</li>
+        <li>Under "Campus", tap <span class="btn">Quad</span>.</li>
+      </ol></div>
+    </div>
+    <p class="tip">You'll see "Your account isn't linked to a college yet". That's normal. Step 4 fixes it.</p>
+  </div>
+
+  <div class="step" data-id="a4"><div class="step-top"><input type="checkbox" id="a4" aria-label="Done"><div>
+    <h3><span class="num">4</span>Ask to join our college</h3><p class="why">Admin team: Day 1. Everyone else: <b>wait until Ranjith says "go" on Day 2</b>, so you can pick your department.</p></div></div>
+    <div class="how">
+      <div><h4>On a computer</h4><ol>
+        <li>In the "Link my college" box, click the tab <span class="btn">Find my college</span>.</li>
+        <li>Type our college name in "Search for your college".</li>
+        <li>Next to our college, click <span class="btn">Request to join</span>.</li>
+        <li>Choose "Your department". Type your register number in "Enrolment / register number".</li>
+        <li>Click <span class="btn">Send request</span>. It now shows "Waiting for approval".</li>
+      </ol></div>
+      <div><h4>In the Android app</h4><ol>
+        <li>Tap <span class="btn">Link my college</span>.</li>
+        <li>Tap <span class="btn">Find my college</span> and search our college name.</li>
+        <li>Tap <span class="btn">Request to join</span>, choose your department, type your register number.</li>
+        <li>Tap <span class="btn">Send request</span>.</li>
+      </ol></div>
+    </div>
+    <p class="note">Pick your <b>real department</b> and type your <b>real register number</b>. Kalaimathi checks it before approving. Have an official college email? Use the <span class="btn">College email</span> tab instead: <span class="btn">Email me a code</span> → type the code → <span class="btn">Verify</span>. That works only if the college email is recognised, so Find my college is the safe way.</p>
+  </div>
+
+  <div class="step" data-id="a5"><div class="step-top"><input type="checkbox" id="a5" aria-label="Done"><div>
+    <h3><span class="num">5</span>Check you're in</h3><p class="why">After you're approved.</p></div></div>
+    <ul>
+      <li>Open Quad again (step 3). You'll now see our college name at the top, and <b>Home, Community, Explore, My Campus</b> (on a phone: Community, Students, Explore, My Campus).</li>
+      <li>Open <b>My Campus</b> and check your department and year. If something is wrong, tell Ranjith. You need a department to post.</li>
+    </ul>
+  </div>
+
+  <div class="step" data-id="a6"><div class="step-top"><input type="checkbox" id="a6" aria-label="Done"><div>
+    <h3><span class="num">6</span>Write your first post</h3><p class="why">Say hi, or ask something about class.</p></div></div>
+    <div class="how">
+      <div><h4>On a computer</h4><ol>
+        <li>In Quad, click <span class="btn">Write a post</span> at the top.</li>
+        <li>Choose <b>Update</b>, <b>Question</b> or <b>Discussion</b>.</li>
+        <li>Type in "Share something with your college…". Add hashtags if you like.</li>
+        <li>Check the audience is your department → <span class="btn">Post</span>.</li>
+      </ol></div>
+      <div><h4>In the Android app</h4><ol>
+        <li>Tap <span class="btn">Write a post</span>, or open Community and tap "Ask a question or share an update…".</li>
+        <li>Choose the type, type your message → <span class="btn">Post</span>.</li>
+      </ol></div>
+    </div>
+  </div>
+
+  <div class="step" data-id="a7"><div class="step-top"><input type="checkbox" id="a7" aria-label="Done"><div>
+    <h3><span class="num">7</span>Explore your campus</h3><p class="why">See what's there.</p></div></div>
+    <ul>
+      <li>Open <b>Explore</b> and look at Clubs, Events, Projects and Study groups. Tap <span class="btn">Join</span> on a club, or <span class="btn">Register</span> on an event.</li>
+    </ul>
+  </div>
+
+  <div class="step" data-id="a8"><div class="step-top"><input type="checkbox" id="a8" aria-label="Done"><div>
+    <h3><span class="num">8</span>Invite your classmates with your own link</h3><p class="why">Everyone's job, after Ranjith says "go". Every friend who joins through your link is counted to your name.</p></div></div>
+    <div class="how">
+      <div><h4>Get your link on a computer</h4><ol>
+        <li>Open Quad → click <span class="btn">Invite</span> at the top.</li>
+        <li>Click <span class="btn">Copy link</span> or <span class="btn">Share</span>.</li>
+      </ol></div>
+      <div><h4>Get your link in the Android app</h4><ol>
+        <li><span class="btn">More</span> → <span class="btn">Quad</span> → <b>My Campus</b>.</li>
+        <li>In "Invite classmates", tap <span class="btn">Copy link</span> or <span class="btn">Share</span>.</li>
+      </ol></div>
+    </div>
+    <p><b>Before you send it, open the link yourself once.</b> It should open our college's join page. If it doesn't open, don't send it. Tell Ranjith instead.</p>
+    <p><b>Send your friend these steps, in this order:</b></p>
+    <ol>
+      <li>Create an ArchintX account and finish the welcome screens (steps 1–2 above).</li>
+      <li><b>Then</b> tap your link. It opens our college with your code already filled in.</li>
+      <li>Choose their department, type their register number → <span class="btn">Send request</span>.</li>
+    </ol>
+    <p class="note">Your friend only counts for you if they send the request <b>from your link</b>. If they search for the college themselves, or join with their college email, it isn't counted. Each person's link is their own, so share yours, not a friend's.</p>
+    <p class="tip"><b>Check your count:</b> under your invite link you'll see "<b>X joined · Y waiting</b>". "Waiting" means your friend asked to join and Kalaimathi hasn't approved them yet. Once approved, they move to "joined". The college admins can see who brought in how many under <b>Manage college → Ambassadors</b>.</p>
+  </div>
+</section>
+
+<!-- ============ YOUR JOB ============ -->
+<section class="panel" id="p-job" role="tabpanel" aria-labelledby="t-job" hidden>
+  <div class="panel-head"><h2>Your job</h2><p>Find your name. Do <b>1 · Everyone</b> first, then your job. Admin jobs need the admin role, which the ArchintX team gives to Ranjith, Kalaimathi and Vinothkumar.</p><p class="progress" data-progress></p></div>
+
+  <p class="note"><b>Golden rule:</b> most things you save can't be edited or deleted later. Type only official, checked information. Never use test or made-up data. If you're not sure, ask in the group first.</p>
+
+  <h3 class="team-title">Admin team</h3>
+  <p class="tip">How to open the admin area: open Quad → click <span class="btn">Manage college</span> at the top (on a phone or Android it says <span class="btn">Manage</span>). You'll see tiles such as College setup, College profile, Join requests and Academic structure.</p>
+
+  <div class="step" data-id="j1"><div class="step-top"><input type="checkbox" id="j1" aria-label="Done"><div>
+    <div class="who"><span class="who-label">Ranjith K · team lead · Day 2</span><h3>Fill in College setup (only you do this)</h3></div></div></div>
+    <ol>
+      <li>Wait for the details from <b>Rethika S</b> and <b>Santhosh A</b> and check them.</li>
+      <li><span class="btn">Manage college</span> → <span class="btn">College setup</span>.</li>
+      <li><b>Institution</b>: college name, contact email (both required), type, AISHE code, phone, website, address, city, state, 6-digit pincode → <span class="btn">Save and continue</span>.</li>
+      <li><b>Departments &amp; programs</b>: <span class="btn">Add department</span> for each (name and code, e.g. Computer Science / CSE). Inside each, <span class="btn">Add program</span> (name, code, years, total credits). Leave HOD empty → <span class="btn">Save and continue</span>.</li>
+      <li><b>Regulation</b>: name (e.g. R2021), year, attendance %, max credits per semester, grading → <span class="btn">Save and continue</span>.</li>
+      <li><b>Calendar</b>: term name, year, semester, start and end dates. Then <span class="btn">Add period</span> for each class hour and <span class="btn">Add break</span> for breaks, each with its own number → <span class="btn">Save and continue</span>.</li>
+      <li><b>Finish</b> → <span class="btn">Finish setup</span>.</li>
+      <li>Post "go" in the WhatsApp group so everyone can send their join request (Everyone, step 4).</li>
+    </ol>
+    <p class="note">Press <span class="btn">Save and continue</span> only once per step. Pressing it again saves a second copy that can't be removed. Two periods must never have the same number.</p>
+  </div>
+
+  <div class="step" data-id="j2"><div class="step-top"><input type="checkbox" id="j2" aria-label="Done"><div>
+    <div class="who"><span class="who-label">Kalaimathi R · Day 1 onward, every day</span><h3>College profile, approving classmates, welcome notice</h3></div></div></div>
+    <ol>
+      <li><span class="btn">Manage college</span> → <span class="btn">College profile</span>. Add the logo and cover picture (JPEG or PNG, up to 5 MB), tagline, website, email, phone → <span class="btn">Save details</span>.</li>
+      <li><span class="btn">Manage college</span> → <span class="btn">Join requests</span>. For each student, check the register number and department, then <span class="btn">Approve</span>. If they're not from our college: <span class="btn">Reject</span> → <span class="btn">Confirm reject</span>. Check every morning and evening.</li>
+      <li>After Ranjith finishes setup: <span class="btn">Manage college</span> → <span class="btn">Announcements</span> (Android: <span class="btn">New announcement</span>). Title, message, audience "Whole college", tick pinned → <span class="btn">Post announcement</span>.</li>
+    </ol>
+  </div>
+
+  <div class="step" data-id="j3"><div class="step-top"><input type="checkbox" id="j3" aria-label="Done"><div>
+    <div class="who"><span class="who-label">Vinothkumar T · Day 3</span><h3>Enter courses and rooms</h3></div></div></div>
+    <ol>
+      <li><span class="btn">Manage college</span> → <span class="btn">Academic structure</span> → tab <b>Courses</b> → <span class="btn">Add course</span>.</li>
+      <li>Fill code, name, program, credits, semester and type from <b>Kk's</b> list → <span class="btn">Create course</span>. Repeat for every course.</li>
+      <li><span class="btn">Manage college</span> → <span class="btn">Timetable</span> → tab <b>Rooms</b> → <span class="btn">Add room</span>. Name, code and capacity from <b>Santhosh A's</b> list → <span class="btn">Create room</span>. Repeat.</li>
+    </ol>
+    <p class="note">Don't touch the <b>Sections</b> or <b>Offerings</b> tabs, or timetable <b>Schedule</b>. Those wait for staff.</p>
+  </div>
+
+  <h3 class="team-title">Details team: collect, don't type into the app</h3>
+  <p class="tip">Get the information from the college office, notice board, website or syllabus book. Send it as a WhatsApp message in the format below. Take a photo of the source if you can.</p>
+
+  <div class="step" data-id="j4"><div class="step-top"><input type="checkbox" id="j4" aria-label="Done"><div>
+    <div class="who"><span class="who-label">Rethika S · Day 1 → send to Ranjith</span><h3>College, departments and regulation</h3></div></div></div>
+    <ul>
+      <li>College: official name · office email · phone · website · address · city · state · pincode · AISHE code · type (affiliated / autonomous / university)</li>
+      <li>Each department: name · short code (e.g. CSE)</li>
+      <li>Each program in it: name · code (e.g. BECSE) · years · total credits</li>
+      <li>Regulation: name (e.g. R2021) · year · minimum attendance % · max credits per semester</li>
+    </ul>
+  </div>
+
+  <div class="step" data-id="j5"><div class="step-top"><input type="checkbox" id="j5" aria-label="Done"><div>
+    <div class="who"><span class="who-label">Santhosh A · Day 1 → send to Ranjith and Vinothkumar</span><h3>Semester dates, class timings and rooms</h3></div></div></div>
+    <ul>
+      <li>This semester: name (e.g. Odd semester 2026–27) · start date · end date · semester number</li>
+      <li>Class timings: period 1 09:00–09:50, period 2 …, plus breaks (tea break, lunch)</li>
+      <li>Rooms: name or number · block · floor · seats</li>
+    </ul>
+  </div>
+
+  <div class="step" data-id="j6"><div class="step-top"><input type="checkbox" id="j6" aria-label="Done"><div>
+    <div class="who"><span class="who-label">Kk · Day 1–2 → send to Vinothkumar</span><h3>Course list</h3></div></div></div>
+    <ul>
+      <li>For each program and semester: course code · course name · credits · theory or lab</li>
+      <li>Copy from the official syllabus or regulation book, not from memory.</li>
+    </ul>
+  </div>
+
+  <h3 class="team-title">Community team</h3>
+
+  <div class="step" data-id="j7"><div class="step-top"><input type="checkbox" id="j7" aria-label="Done"><div>
+    <div class="who"><span class="who-label">Akaash · after you're approved</span><h3>First posts and a study group</h3></div></div></div>
+    <ol>
+      <li>Write 3 posts: one Question, one Discussion, one Update (Everyone, step 6).</li>
+      <li>Open <b>Explore</b> → <b>Study groups</b> → <span class="btn">Start a study group</span>. Name, subject, day, time, place or "online" → <span class="btn">Start group</span>.</li>
+    </ol>
+  </div>
+
+  <div class="step" data-id="j8"><div class="step-top"><input type="checkbox" id="j8" aria-label="Done"><div>
+    <div class="who"><span class="who-label">CR7 · after you're approved</span><h3>A project, clubs and events</h3></div></div></div>
+    <ol>
+      <li><b>Explore</b> → <b>Projects</b> → <span class="btn">Post a project</span>. Title, what it is, roles you need (e.g. designer, backend) → <span class="btn">Post project</span>.</li>
+      <li><b>Explore</b> → <b>Clubs</b> → <span class="btn">Join</span>. <b>Events</b> → <span class="btn">Register</span>, when there are some.</li>
+    </ol>
+  </div>
+
+  <div class="step" data-id="j9"><div class="step-top"><input type="checkbox" id="j9" aria-label="Done"><div>
+    <div class="who"><span class="who-label">Santhosh · after you're approved</span><h3>Bring classmates in and test the phone app</h3></div></div></div>
+    <ol>
+      <li>Open your own invite link first (Everyone, step 8) and check it opens our college's join page. Tell the group whether it works.</li>
+      <li>After Ranjith says "go", post this guide in every class WhatsApp group and remind everyone to share <b>their own</b> link.</li>
+      <li>Try every step of <b>1 · Everyone</b> in the Android app. Send screenshots of anything that doesn't work to Ranjith.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ FINISH LINE ============ -->
+<section class="panel" id="p-ready" role="tabpanel" aria-labelledby="t-ready" hidden>
+  <div class="panel-head"><h2>Finish line: is our Quad ready?</h2><p>Ranjith ticks these. When all are ticked, Quad is ready for students.</p><p class="progress" data-progress></p></div>
+
+  <div class="step" data-id="r1"><div class="step-top"><input type="checkbox" id="r1" aria-label="Done"><div><h3>College setup shows all 5 steps done</h3><p class="why">Manage college → College setup</p></div></div></div>
+  <div class="step" data-id="r2"><div class="step-top"><input type="checkbox" id="r2" aria-label="Done"><div><h3>Logo, cover and contact details are on the College profile</h3></div></div></div>
+  <div class="step" data-id="r3"><div class="step-top"><input type="checkbox" id="r3" aria-label="Done"><div><h3>Every department and program exists, with the right codes</h3><p class="why">Manage college → Academic structure → Departments, Programs</p></div></div></div>
+  <div class="step" data-id="r4"><div class="step-top"><input type="checkbox" id="r4" aria-label="Done"><div><h3>Every course is entered</h3><p class="why">Academic structure → Courses. Compare with Kk's list.</p></div></div></div>
+  <div class="step" data-id="r5"><div class="step-top"><input type="checkbox" id="r5" aria-label="Done"><div><h3>Rooms are entered</h3><p class="why">Timetable → Rooms</p></div></div></div>
+  <div class="step" data-id="r6"><div class="step-top"><input type="checkbox" id="r6" aria-label="Done"><div><h3>No join requests are waiting</h3><p class="why">Manage college → Join requests is empty</p></div></div></div>
+  <div class="step" data-id="r7"><div class="step-top"><input type="checkbox" id="r7" aria-label="Done"><div><h3>Every student shows a department</h3><p class="why">Quad → Students (Find students). Anyone without one can't post. Send their names to the ArchintX team.</p></div></div></div>
+  <div class="step" data-id="r8"><div class="step-top"><input type="checkbox" id="r8" aria-label="Done"><div><h3>A pinned welcome announcement is up</h3></div></div></div>
+  <div class="step" data-id="r9"><div class="step-top"><input type="checkbox" id="r9" aria-label="Done"><div><h3>Community has posts, and there's at least one study group and one project</h3></div></div></div>
+  <div class="step" data-id="r10"><div class="step-top"><input type="checkbox" id="r10" aria-label="Done"><div><h3>Every student has shared their own invite link</h3><p class="why">Manage college → Ambassadors shows who brought in how many.</p></div></div></div>
+
+  <p class="note"><b>Left for the college staff when they join:</b> adding staff and HODs, sections, course offerings, the class timetable, regulations, and affiliation &amp; accreditation. Then the ArchintX team gives the real admin the admin role and sets our three admins back to student. Everything we entered stays.</p>
+</section>
+
+<p class="foot">Stuck? Take a screenshot and send it to Ranjith in the group. Not in the app yet: attendance, marks, and leaving a college yourself.</p>
+
+</div>
+<script>
+(function () {
+  var KEY = 'quad-setup-guide-v2';
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { state = {}; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function refresh() {
+    document.querySelectorAll('.panel').forEach(function (panel) {
+      var steps = panel.querySelectorAll('.step'), done = 0;
+      steps.forEach(function (s) { if (s.classList.contains('done')) done++; });
+      var p = panel.querySelector('[data-progress]');
+      if (p) p.innerHTML = '<b>' + done + '</b> of ' + steps.length + ' done';
+    });
+  }
+  document.querySelectorAll('.step').forEach(function (step) {
+    var id = step.getAttribute('data-id'), box = step.querySelector('input[type=checkbox]');
+    if (state[id]) { box.checked = true; step.classList.add('done'); }
+    box.addEventListener('change', function () { state[id] = box.checked; step.classList.toggle('done', box.checked); save(); refresh(); });
+  });
+  var tabs = document.querySelectorAll('[role=tab]');
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+      window.scrollTo({ top: 0 });
+    });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>

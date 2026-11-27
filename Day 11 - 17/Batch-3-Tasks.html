@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Batch 3 Tasks</title>
+<style>
+  body { font-family: Segoe UI, Arial, sans-serif; max-width: 1150px; margin: 32px auto; padding: 0 20px; color: #1a1a1a; line-height: 1.45; }
+  h1 { margin-bottom: 4px; }
+  .meta { color: #666; margin-top: 0; }
+  h2 { margin-top: 36px; border-bottom: 2px solid #d97a2b; padding-bottom: 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border: 1px solid #f0dcc9; padding: 8px 10px; vertical-align: top; text-align: left; }
+  th { background: #fbf2ea; }
+  td:first-child { white-space: nowrap; font-weight: 600; }
+  td:nth-child(2) { white-space: nowrap; font-weight: 600; }
+  ul { margin-top: 4px; }
+  @media print { body { margin: 0; } h2 { page-break-after: avoid; } tr { page-break-inside: avoid; } }
+</style>
+</head>
+<body>
+<h1>Batch 3 Tasks</h1>
+<p class="meta">27 November 2026 · 5 interns, one individual task each · Duration: 1 week</p>
+
+<h2>Summary</h2>
+<table>
+<tr><th>#</th><th>Name</th><th>Domain</th><th>Task</th></tr>
+<tr><td>1</td><td>Ramprasath.K</td><td>Data Analytics</td><td>Bank loan default analysis (SQL + Power BI)</td></tr>
+<tr><td>2</td><td>Santosh</td><td>Data Analytics</td><td>IPL cricket performance analysis (Python + Tableau)</td></tr>
+<tr><td>3</td><td>Akilandeswari S</td><td>Data Analyst</td><td>Hospital patient and admissions analysis (Excel + SQL)</td></tr>
+<tr><td>4</td><td>Harini M</td><td>Web Development</td><td>Online resume builder with PDF download (React)</td></tr>
+<tr><td>5</td><td>Rethika</td><td>Software Engineering</td><td>Bug tracking system run as an Agile mini-project</td></tr>
+</table>
+
+<h2>Data Analytics (3)</h2>
+<table>
+<tr><th>#</th><th>Name</th><th>Task</th><th>Tools</th><th>Must include</th></tr>
+<tr><td>D1</td><td>Ramprasath.K</td><td><b>Bank loan default analysis.</b> Use a public loan dataset (Kaggle) to find which customer factors (income, employment, loan amount, purpose) are linked to defaults.</td><td>MySQL or PostgreSQL, Power BI</td><td>Cleaning steps, 10 SQL business questions (JOIN, GROUP BY, CTE, window function), default rate by segment, a Power BI dashboard with DAX measures and filters, and 5 insights with 3 recommendations</td></tr>
+<tr><td>D2</td><td>Santosh</td><td><b>IPL cricket performance analysis.</b> Use the IPL matches and ball-by-ball dataset (Kaggle) to compare teams, players and venues across seasons.</td><td>Python (pandas, seaborn), Tableau Public</td><td>Merging the two tables, top batters and bowlers, the effect of winning the toss, venue analysis, at least 6 charts, an interactive Tableau dashboard, and 5 insights</td></tr>
+<tr><td>D3</td><td>Akilandeswari S</td><td><b>Hospital patient and admissions analysis.</b> Use a public healthcare dataset to analyse admissions, length of stay, departments and billing.</td><td>Excel, MySQL or PostgreSQL</td><td>Cleaning steps, pivot tables, XLOOKUP, 10 SQL queries, monthly admission trend, average stay by department, a one-page Excel KPI dashboard with slicers, and 5 insights with 3 recommendations</td></tr>
+</table>
+
+<h2>Web Development (1)</h2>
+<table>
+<tr><th>#</th><th>Name</th><th>Task</th><th>Suggested stack</th><th>Must include</th></tr>
+<tr><td>W1</td><td>Harini M</td><td><b>Online resume builder.</b> The user fills a form and sees a live preview of their résumé, then downloads it as a PDF.</td><td>React (plus Tailwind CSS if you like)</td><td>Form sections (personal details, education, experience, skills, projects), add or remove entries, live preview, 2 templates to switch between, form validation, data saved in localStorage, PDF download, responsive layout; deployed on Vercel or Netlify</td></tr>
+</table>
+
+<h2>Software Engineering (1)</h2>
+<table>
+<tr><th>#</th><th>Name</th><th>Task</th><th>Tools</th><th>Must include</th></tr>
+<tr><td>S1</td><td>Rethika</td><td><b>Bug tracking system, run as an Agile mini-project.</b> Users report bugs, assign them, and move them through Open → In progress → Resolved → Closed.</td><td>Java (Spring Boot) or Python (Flask/Django), a SQL database, Jira or Trello, Git and GitHub, GitHub Actions</td><td>A requirements document with user stories and acceptance criteria, a sprint board (2 one-week sprints planned), UML diagrams (use case, class, ER diagram), a REST API with role-based access (reporter, developer, admin), at least 10 unit tests, a CI workflow that runs the tests on each push, and a README</td></tr>
+</table>
+
+<h2>What every intern submits</h2>
+<ul>
+  <li><b>Data Analytics:</b> the dataset link, working files (.xlsx, .sql, .ipynb, .pbix or a Tableau link) and a 1–2 page report or 5-slide summary.</li>
+  <li><b>Web and Software Engineering:</b> a GitHub repo with a README (setup steps and screenshots), at least 10 meaningful commits and no passwords or API keys in the code. The web project also needs a live link.</li>
+  <li>Everyone records a <b>2–3 minute demo video</b>.</li>
+</ul>
+
+<h2>How the work is scored</h2>
+<table>
+<tr><th>Area</th><th>What we look for</th><th>Weight</th></tr>
+<tr><td>Correctness</td><td>Everything listed works, and the numbers are right</td><td>30%</td></tr>
+<tr><td>Quality</td><td>Clean code or clean data, good structure</td><td>25%</td></tr>
+<tr><td>Usability / Insight</td><td>Easy to use, errors handled; insights backed by data</td><td>20%</td></tr>
+<tr><td>Documentation</td><td>README or report explains the work clearly</td><td>15%</td></tr>
+<tr><td>Presentation</td><td>Demo video and live demo</td><td>10%</td></tr>
+</table>
+
+<h2>Timeline</h2>
+<table>
+<tr><th>Day</th><th>Milestone</th></tr>
+<tr><td>Day 1</td><td>Plan the project or pick the dataset, and share the plan with your mentor</td></tr>
+<tr><td>Day 3</td><td>Mid-review: core feature working, or cleaning and first charts done</td></tr>
+<tr><td>Day 5</td><td>Final submission</td></tr>
+<tr><td>Day 6</td><td>5-minute demo for each intern</td></tr>
+</table>
+</body>
+</html>

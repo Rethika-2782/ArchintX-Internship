@@ -1,0 +1,45 @@
+{
+  "brand": "ArchintX",
+  "page_title": "Contact · ArchintX",
+  "eyebrow": "Client enquiry",
+  "title": "Let's build something worth shipping.",
+  "intro": "Questions about a project, a collaboration, or the internship programme? Send a note and our team will reply within one business day.",
+  "form_heading": "Send a message",
+  "form_intro": "Fields marked with * are required.",
+  "fields": [
+    {
+      "name": "name",
+      "label": "Full name",
+      "type": "text",
+      "placeholder": "Your name",
+      "required": true
+    },
+    {
+      "name": "email",
+      "label": "Email address",
+      "type": "email",
+      "placeholder": "you@company.com",
+      "required": true
+    },
+    {
+      "name": "phone",
+      "label": "Phone number",
+      "type": "tel",
+      "placeholder": "10-digit number",
+      "required": true,
+      "digits": 10
+    },
+    {
+      "name": "message",
+      "label": "Message",
+      "type": "textarea",
+      "placeholder": "A short note about what you need…",
+      "required": true,
+      "max_length": 300
+    }
+  ],
+  "submit_label": "Send message",
+  "success_title": "Message sent",
+  "success_message": "Thanks for reaching out — your message has been sent. We'll get back to you within one business day.",
+  "success_reset_label": "Send another message"
+}

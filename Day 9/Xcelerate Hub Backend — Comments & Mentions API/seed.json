@@ -1,0 +1,39 @@
+{
+  "posts": [
+    {
+      "id": 1,
+      "text": "Finished the React Hooks module today!"
+    },
+    {
+      "id": 2,
+      "text": "Pandas groupby finally clicked for me."
+    }
+  ],
+  "comments": [
+    {
+      "id": 1,
+      "postId": 1,
+      "authorId": 11,
+      "text": "Nice! @Zoya you should try it too.",
+      "mentions": [
+        12
+      ]
+    },
+    {
+      "id": 2,
+      "postId": 1,
+      "authorId": 12,
+      "text": "Already on it.",
+      "mentions": []
+    },
+    {
+      "id": 3,
+      "postId": 2,
+      "authorId": 13,
+      "text": "@Rahul check this out.",
+      "mentions": [
+        14
+      ]
+    }
+  ]
+}

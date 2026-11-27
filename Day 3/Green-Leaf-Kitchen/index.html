@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f2e9" />
+    <title>Green Leaf Kitchen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#home" id="brand-name">Green Leaf Kitchen</a>
+        <a class="top-link" href="#menu">Menu <span>↗</span></a>
+      </header>
+
+      <main id="home">
+        <section class="hero" aria-labelledby="restaurant-name">
+          <div class="hero-copy">
+            <p class="eyebrow">RESTAURANT</p>
+            <h1 id="restaurant-name">Green Leaf Kitchen</h1>
+            <p class="tagline" id="tagline">
+              Fresh, home-style food, every day.
+            </p>
+          </div>
+          <div class="hero-image-wrap">
+            <div class="hero-halo"></div>
+            <img
+              src="chef.png"
+              alt="Green Leaf Kitchen Chef"
+              class="hero-chef-img"
+            />
+          </div>
+        </section>
+
+        <section class="menu-section" id="menu">
+          <div class="section-heading"><h2>Menu</h2></div>
+          <div class="menu-grid" id="menu-grid" aria-live="polite">
+            <p class="loading">Loading menu…</p>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer" id="visit">
+        <div class="footer-brand" id="footer-brand">Green Leaf Kitchen</div>
+        <div class="footer-detail">
+          <span class="footer-label">Hours</span>
+          <p id="hours"></p>
+        </div>
+        <div class="footer-detail">
+          <span class="footer-label">Address</span>
+          <p id="address"></p>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

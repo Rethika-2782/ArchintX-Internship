@@ -1,0 +1,19 @@
+{
+  "name": "xcelerate-hub-comments-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Xcelerate Hub backend — threaded comments and @mentions API on Express + SQLite",
+  "type": "module",
+  "main": "src/index.js",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "seed": "node src/reset.js",
+    "verify": "bash tests/run-curl-checks.sh | tee curl-commands.txt"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

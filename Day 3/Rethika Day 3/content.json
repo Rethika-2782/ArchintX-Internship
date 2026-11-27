@@ -1,0 +1,21 @@
+{
+  "restaurant_name": "Green Leaf Kitchen",
+  "tagline": "Fresh, home-style food, every day.",
+  "categories": [
+    {"name": "Starters", "items": [
+      {"name": "Paneer Tikka", "price": 199, "desc": "Char-grilled cottage cheese with mint chutney."},
+      {"name": "Veg Spring Rolls", "price": 149, "desc": "Crisp rolls with a sweet chilli dip."}
+    ]},
+    {"name": "Main Course", "items": [
+      {"name": "Chicken Biryani", "price": 249, "desc": "Slow-cooked rice with tender chicken and spices."},
+      {"name": "Dal Makhani", "price": 189, "desc": "Creamy black lentils simmered overnight."},
+      {"name": "Veg Fried Rice", "price": 179, "desc": "Wok-tossed rice with seasonal vegetables."}
+    ]},
+    {"name": "Desserts", "items": [
+      {"name": "Gulab Jamun", "price": 69, "desc": "Warm milk dumplings in sugar syrup."},
+      {"name": "Chocolate Brownie", "price": 99, "desc": "Served warm with a scoop of vanilla."}
+    ]}
+  ],
+  "hours": "11:00 AM – 10:30 PM, all days",
+  "address": "12 Lake View Road, Chennai"
+}

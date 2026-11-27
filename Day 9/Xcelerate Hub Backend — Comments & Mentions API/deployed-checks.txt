@@ -1,0 +1,79 @@
+Live checks against https://xcelerate-hub-api-yg34ol-preview.freebuff.site
+============================================================
+
+GET /  -> 200
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+
+GET /posts
+HTTP 200
+[{"id":1,"text":"Finished the React Hooks module today!","createdAt":"2026-11-25 06:07:29","commentCount":2},{"id":2,"text":"Pandas groupby finally clicked for me.","createdAt":"2026-11-25 06:07:29","commentCount":1}]
+
+GET /posts/1/comments
+HTTP 200
+[{"id":1,"postId":1,"authorId":11,"text":"Nice! @Zoya you should try it too.","mentions":[12],"createdAt":"2026-11-25 06:07:29"},{"id":2,"postId":1,"authorId":12,"text":"Already on it.","mentions":[],"createdAt":"2026-11-25 06:07:29"}]
+
+GET /posts/1/comments/mentions?userId=12
+HTTP 200
+[{"id":1,"postId":1,"authorId":11,"text":"Nice! @Zoya you should try it too.","mentions":[12],"createdAt":"2026-11-25 06:07:29"}]
+
+GET /posts/1/comments/mentions (no userId) -> 400
+HTTP 400
+{"error":"Query parameter \"userId\" is required and must be a positive integer"}
+
+GET /users/14/mentions
+HTTP 200
+[{"id":3,"postId":2,"postText":"Pandas groupby finally clicked for me.","authorId":13,"text":"@Rahul check this out.","createdAt":"2026-11-25 06:07:29","mentions":[14]}]
+
+GET /users/999/mentions (unknown user) -> 200 []
+HTTP 200
+[]
+
+GET /users/abc/mentions -> 400
+HTTP 400
+{"error":"userId must be a positive integer"}
+
+GET /posts/99/comments -> 404
+HTTP 404
+{"error":"Post not found"}
+
+GET /posts/abc/comments -> 404
+HTTP 404
+{"error":"Post not found"}
+
+POST /posts/1/comments (empty text) -> 400
+HTTP 400
+{"error":"Field \"text\" is required and must be a non-empty string"}
+
+POST /posts/1/comments (no authorId) -> 400
+HTTP 400
+{"error":"Field \"authorId\" is required and must be a positive integer"}
+
+POST /posts/1/comments (mentions not array) -> 400
+HTTP 400
+{"error":"Field \"mentions\" must be an array of userIds"}
+
+POST /posts/1/comments (malformed JSON) -> 400
+HTTP 400
+{"error":"Request body must be valid JSON"}
+
+POST /posts/99/comments -> 404
+HTTP 404
+{"error":"Post not found"}
+
+POST create + delete round-trip (live)
+  created: {"id":4,"postId":2,"authorId":11,"text":"Live deployment check","mentions":[12],"createdAt":"2026-11-25 06:07:44"}
+  DELETE as user 12 (not author) -> HTTP 403
+{"error":"Only the comment author may delete this comment"}
+  DELETE as user 11 (author) -> HTTP 200
+{"deleted":true,"comment":{"id":4,"postId":2,"authorId":11,"text":"Live deployment check","mentions":[12],"createdAt":"2026-11-25 06:07:44"}}
+  DELETE again -> HTTP 404
+{"error":"Comment not found"}
+
+posts after cleanup:
+[{"id":1,"text":"Finished the React Hooks module today!","createdAt":"2026-11-25 06:07:29","commentCount":2},{"id":2,"text":"Pandas groupby finally clicked for me.","createdAt":"2026-11-25 06:07:29","commentCount":1}]
+comments on post 2 (should be exactly the seed comment 3):
+[{"id":3,"postId":2,"authorId":13,"text":"@Rahul check this out.","mentions":[14],"createdAt":"2026-11-25 06:07:29"}]

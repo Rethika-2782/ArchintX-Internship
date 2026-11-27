@@ -1,0 +1,21 @@
+=== restart-persistence evidence (server stopped and started again) ===
+
+Startup log after restart:
+(Use `node --trace-warnings ...` to show where the warning was created)
+Xcelerate Hub comments API listening on http://127.0.0.1:3000
+SQLite database: C:\Users\Rethika.S\OneDrive\Desktop\Archint X\Day 9\Xcelerate Hub Backend — Comments & Mentions API\data\xcelerate.db
+Existing data found — seed.json not re-applied (data preserved across restarts)
+
+$ curl -s http://127.0.0.1:3000/posts/2/comments
+[{"id":3,"postId":2,"authorId":13,"text":"@Rahul check this out.","mentions":[14],"createdAt":"2026-11-25 05:17:44"},{"id":5,"postId":2,"authorId":11,"text":"Persistence probe @Zoya @Rahul","mentions":[12,14],"createdAt":"2026-11-25 05:17:56"}]
+HTTP 200
+
+$ curl -s http://127.0.0.1:3000/users/14/mentions
+[{"id":3,"postId":2,"postText":"Pandas groupby finally clicked for me.","authorId":13,"text":"@Rahul check this out.","createdAt":"2026-11-25 05:17:44","mentions":[14]},{"id":5,"postId":2,"postText":"Pandas groupby finally clicked for me.","authorId":11,"text":"Persistence probe @Zoya @Rahul","createdAt":"2026-11-25 05:17:56","mentions":[12,14]}]
+HTTP 200
+
+$ ls -l data/
+total 184
+-rw-r--r-- 1 Rethika.S 197121   4096 Nov 25 10:47 xcelerate.db
+-rw-r--r-- 1 Rethika.S 197121  32768 Nov 25 10:48 xcelerate.db-shm
+-rw-r--r-- 1 Rethika.S 197121 148352 Nov 25 10:47 xcelerate.db-wal

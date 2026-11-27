@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Xcelerate Hub · Comments &amp; Mentions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <!-- icon rail -->
+      <nav class="rail" aria-label="Sections">
+        <a class="rail-logo" href="/" aria-label="Xcelerate Hub home">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4.4l2.6 4.2L14.6 4H19l-4.7 7.2V20h-3.6v-8.8L5 4Z" /></svg>
+        </a>
+
+        <div class="rail-nav">
+          <button type="button" class="rail-btn active" data-section="posts" title="Posts">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-4 4V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2z" /></svg>
+            <span>Posts</span>
+          </button>
+          <button type="button" class="rail-btn" data-section="mentions" title="My mentions">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.9 7.9" /></svg>
+            <span>Mentions</span>
+          </button>
+          <button type="button" class="rail-btn" id="rail-refresh" title="Refresh">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4" /><path d="M21 4v5h-5" /></svg>
+            <span>Refresh</span>
+          </button>
+        </div>
+
+        <div class="rail-spacer"></div>
+
+        <button type="button" class="rail-avatar" id="rail-avatar" title="Acting user">
+          <span id="rail-avatar-label">U11</span>
+        </button>
+      </nav>
+
+      <!-- list pane -->
+      <aside class="list-pane">
+        <header class="pane-head">
+          <div>
+            <h1>Messages</h1>
+            <p class="pane-sub">Xcelerate Hub · workspace</p>
+          </div>
+          <button type="button" class="icon-btn" id="refresh-posts" title="Reload">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4" /><path d="M21 4v5h-5" /></svg>
+          </button>
+        </header>
+
+        <div class="pane-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
+          <input id="search" type="search" placeholder="Search posts or mentions..." autocomplete="off" />
+          <kbd>⌘K</kbd>
+        </div>
+
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab active" role="tab" aria-selected="true" data-tab="all">All</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-tab="mentions">
+            Mentions <span class="tab-count" id="tab-count">0</span>
+          </button>
+        </div>
+
+        <div class="pane-scroll">
+          <ul class="conv-list" id="conv-list"></ul>
+          <p class="pane-empty" id="pane-empty" hidden>Nothing here yet.</p>
+        </div>
+
+        <footer class="pane-foot">
+          <span class="status-dot"></span>
+          <span>SQLite · <span id="pane-foot-count">0</span> posts</span>
+        </footer>
+      </aside>
+
+      <!-- chat -->
+      <main class="chat">
+        <header class="chat-head">
+          <div class="chat-avatar av-p1" id="chat-avatar">P1</div>
+          <div class="chat-title-wrap">
+            <h2 id="chat-title">Select a post</h2>
+            <p class="chat-sub" id="chat-sub"><span class="status-dot"></span>Comments &amp; mentions</p>
+          </div>
+
+          <div class="chat-actions">
+            <label class="switch-pill" title="Only comments that mention the acting user">
+              <input type="checkbox" id="filter-mentions" />
+              <span class="switch-track"><span class="switch-thumb"></span></span>
+              <span class="switch-label">Mentions only</span>
+            </label>
+
+            <span class="org-badge">ARCHINTX</span>
+
+            <label class="acting" title="Acting user — sets authorId and requesterId">
+              <span class="acting-avatar" id="acting-avatar">U11</span>
+              <select id="user-select" aria-label="Acting as user">
+                <option value="11">User 11 · Johanan</option>
+                <option value="12">User 12 · Zoya</option>
+                <option value="13">User 13 · Rahul</option>
+                <option value="14">User 14 · Mentor</option>
+              </select>
+            </label>
+          </div>
+        </header>
+
+        <div class="pinned">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17v5" /><path d="M5 9l7-7 7 7-3 3v3l-2 2H10l-2-2v-3L5 9Z" /></svg>
+          <strong>Pinned</strong>
+          <span id="pinned-text">Pick a post to read its thread.</span>
+        </div>
+
+        <div class="messages" id="messages">
+          <ul class="msg-list" id="msg-list"></ul>
+          <p class="thread-empty" id="thread-empty">Pick a post on the left to see the conversation.</p>
+        </div>
+
+        <form class="composer" id="comment-form">
+          <div class="mention-tray" id="mention-tray" hidden>
+            <div class="tray-head">
+              <span class="tray-title">Mention a teammate</span>
+              <span class="tray-note">matched by user id</span>
+            </div>
+            <div class="tray-row">
+              <div class="chips" id="mention-chips"></div>
+              <input id="mention-input" class="tray-input" inputmode="numeric" placeholder="user id + Enter" aria-label="Add a user id to mention" />
+            </div>
+            <div class="quick-mentions" id="quick-mentions"></div>
+          </div>
+
+          <div class="composer-box">
+            <button type="button" class="composer-icon" id="mention-toggle" title="Mention someone (@)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.9 7.9" /></svg>
+            </button>
+
+            <label class="composer-input">
+              <span class="sr-only">Your comment</span>
+              <textarea id="comment-text" rows="1" placeholder="Type a message..." maxlength="1000"></textarea>
+            </label>
+
+            <button type="button" class="composer-icon" id="emoji-btn" title="Insert @mention text">@</button>
+
+            <button type="submit" class="send-btn" id="send-btn" title="Send (Enter)" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13" /><path d="M22 2 15 22l-4-9-9-4Z" /></svg>
+            </button>
+          </div>
+
+          <p class="composer-error" id="composer-error" hidden></p>
+          <p class="composer-hint">Enter to send · Shift + Enter for a new line · acting as <span id="hint-user">User 11</span></p>
+        </form>
+      </main>
+
+      <!-- details -->
+      <aside class="details-pane" id="details-pane">
+        <header class="details-head">
+          <h2>Thread details</h2>
+        </header>
+        <div class="details-body" id="details-body"></div>
+      </aside>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f1a18" />
+    <meta
+      name="description"
+      content="Contact ArchintX — send a message with live character counting and instant validation for email and phone."
+    />
+    <title>Contact · ArchintX</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <!-- Left / identity panel -->
+      <section class="panel" aria-labelledby="panel-title">
+        <div class="panel-glow" aria-hidden="true"></div>
+
+        <header class="panel-top">
+          <span class="brand">
+            <span class="brand-mark" aria-hidden="true"></span>
+            ArchintX
+          </span>
+          <span class="brand-tag">Contact</span>
+        </header>
+
+        <div class="panel-body">
+          <p class="eyebrow">Client enquiry</p>
+          <h1 id="panel-title">Let's build something worth shipping.</h1>
+          <p class="panel-copy">
+            Questions about a project, a collaboration, or the internship
+            programme? Send a note and our team will reply within one business
+            day.
+          </p>
+
+          <ul class="assurances">
+            <li>
+              <span class="tick" aria-hidden="true"></span>
+              Live validation as you type
+            </li>
+            <li>
+              <span class="tick" aria-hidden="true"></span>
+              Messages capped at 300 characters
+            </li>
+            <li>
+              <span class="tick" aria-hidden="true"></span>
+              A reply within one business day
+            </li>
+          </ul>
+        </div>
+
+        <footer class="panel-foot">
+          <span>Plain HTML · CSS · JavaScript</span>
+          <span>archintx.com</span>
+        </footer>
+      </section>
+
+      <!-- Right / form panel -->
+      <section class="form-card" aria-labelledby="form-title">
+        <div class="form-head">
+          <p class="eyebrow eyebrow-dark">Contact form</p>
+          <h2 id="form-title">Send a message</h2>
+          <p class="form-sub">Fields marked with <span aria-hidden="true">*</span><span class="sr-only">an asterisk</span> are required.</p>
+        </div>
+
+        <form id="contact-form" novalidate>
+          <!-- Name -->
+          <div class="field" data-field="name">
+            <label for="name">Full name <span class="req" aria-hidden="true">*</span></label>
+            <div class="control">
+              <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="Your name"
+                autocomplete="name"
+                aria-describedby="name-error"
+                aria-required="true"
+              />
+              <span class="state-icon" aria-hidden="true"></span>
+            </div>
+            <p class="error" id="name-error" role="alert" hidden></p>
+          </div>
+
+          <!-- Email -->
+          <div class="field" data-field="email">
+            <label for="email">Email address <span class="req" aria-hidden="true">*</span></label>
+            <div class="control">
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="you@company.com"
+                autocomplete="email"
+                inputmode="email"
+                spellcheck="false"
+                aria-describedby="email-error"
+                aria-required="true"
+              />
+              <span class="state-icon" aria-hidden="true"></span>
+            </div>
+            <p class="error" id="email-error" role="alert" hidden></p>
+          </div>
+
+          <!-- Phone -->
+          <div class="field" data-field="phone">
+            <label for="phone">Phone number <span class="req" aria-hidden="true">*</span></label>
+            <div class="control">
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                placeholder="10-digit number"
+                autocomplete="tel-national"
+                inputmode="numeric"
+                aria-describedby="phone-hint phone-error"
+                aria-required="true"
+              />
+              <span class="state-icon" aria-hidden="true"></span>
+            </div>
+            <p class="hint" id="phone-hint">Enter exactly 10 digits — no spaces, +91 or dashes.</p>
+            <p class="error" id="phone-error" role="alert" hidden></p>
+          </div>
+
+          <!-- Message -->
+          <div class="field" data-field="message">
+            <div class="label-row">
+              <label for="message">Message <span class="req" aria-hidden="true">*</span></label>
+              <p class="counter" id="message-counter" aria-live="polite" aria-atomic="true">
+                <span id="char-count">0</span> / <span id="char-max">300</span>
+              </p>
+            </div>
+            <div class="control">
+              <textarea
+                id="message"
+                name="message"
+                rows="5"
+                data-max-length="300"
+                placeholder="A short note about what you need…"
+                aria-describedby="message-hint message-error message-counter"
+                aria-required="true"
+              ></textarea>
+            </div>
+            <p class="hint" id="message-hint">Up to 300 characters — the counter stops you at the limit.</p>
+            <p class="error" id="message-error" role="alert" hidden></p>
+          </div>
+
+          <button class="submit" type="submit">
+            <span>Send message</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+
+          <p class="form-status sr-only" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <!-- Success state -->
+        <div class="success" id="success" hidden>
+          <span class="success-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false">
+              <path d="M5 12.5 10 17l9-10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <h2 id="success-title" tabindex="-1">Message sent</h2>
+          <p
+            id="success-message"
+            data-success-message="Thanks for reaching out — your message has been sent. We'll get back to you within one business day."
+          >
+            Thanks for reaching out — your message has been sent. We'll get
+            back to you within one business day.
+          </p>
+          <button class="ghost" type="button" id="reset-form">Send another message</button>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

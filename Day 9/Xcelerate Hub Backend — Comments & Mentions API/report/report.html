@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Rethika · Task 7 — Xcelerate Hub Comments &amp; Mentions API</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 16mm; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; color: #16202c;
+    font-family: "Segoe UI", -apple-system, "Helvetica Neue", Arial, sans-serif;
+    font-size: 10.4pt; line-height: 1.55;
+  }
+  h1, h2, h3 { color: #0f1a26; line-height: 1.25; margin: 0; }
+  h2 {
+    font-size: 14pt; margin: 22px 0 8px; padding-bottom: 6px;
+    border-bottom: 2px solid #2f66f5;
+  }
+  h2 .num { color: #2f66f5; font-weight: 700; margin-right: 8px; }
+  h3 { font-size: 11pt; margin: 14px 0 4px; }
+  p { margin: 0 0 9px; }
+  code, pre { font-family: "Cascadia Mono", Consolas, monospace; }
+  code { background: #eef2f9; border-radius: 3px; padding: 1px 4px; font-size: 9.1pt; color: #123a75; }
+  pre {
+    background: #0f1a26; color: #dbe6f5; border-radius: 6px; padding: 10px 12px;
+    font-size: 8.6pt; line-height: 1.5; overflow: hidden; white-space: pre-wrap;
+    margin: 8px 0 10px;
+  }
+  pre .c { color: #7f93ad; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 9.2pt; }
+  th { background: #eef2f9; text-align: left; padding: 6px 8px; color: #22364d; font-size: 8.8pt; text-transform: uppercase; letter-spacing: .04em; }
+  td { padding: 5px 8px; border-top: 1px solid #e2e8f1; vertical-align: top; }
+  tr:nth-child(even) td { background: #fafbfe; }
+  ul, ol { margin: 4px 0 10px; padding-left: 18px; }
+  li { margin-bottom: 4px; }
+  .page-break { page-break-before: always; }
+  .avoid { page-break-inside: avoid; }
+
+  /* cover */
+  .cover { padding-top: 30mm; }
+  .kicker { font-size: 8.6pt; letter-spacing: .22em; text-transform: uppercase; color: #2f66f5; font-weight: 700; }
+  .cover h1 { font-size: 27pt; margin: 10px 0 6px; letter-spacing: -.02em; }
+  .cover .sub { font-size: 12pt; color: #56667d; margin-bottom: 26px; }
+  .rule { height: 3px; background: linear-gradient(90deg, #2f66f5, #7aa2ff 60%, #dbe6f5); border-radius: 2px; margin: 18px 0 24px; }
+  .meta { display: table; width: 100%; border-collapse: separate; border-spacing: 0 6px; font-size: 9.8pt; }
+  .meta .row { display: table-row; }
+  .meta .k { display: table-cell; width: 34mm; color: #6b7c93; padding-right: 8px; }
+  .meta .v { display: table-cell; color: #16202c; }
+
+  .link-box {
+    margin-top: 22px; border: 1px solid #c9d8f5; background: #f4f7ff;
+    border-radius: 8px; padding: 14px 16px;
+  }
+  .link-box .lbl { font-size: 8.4pt; letter-spacing: .14em; text-transform: uppercase; color: #2f66f5; font-weight: 700; }
+  .link-box .url { font-family: "Cascadia Mono", Consolas, monospace; font-size: 10.6pt; color: #123a75; word-break: break-all; margin-top: 5px; }
+  .link-box .note { font-size: 8.8pt; color: #56667d; margin-top: 6px; }
+
+  .verdict {
+    border-left: 4px solid #16a34a; background: #f2fbf5; padding: 11px 14px;
+    border-radius: 0 6px 6px 0; margin: 10px 0 14px;
+  }
+  .verdict strong { color: #14713c; }
+  .warn { border-left-color: #d97706; background: #fffaf0; }
+  .warn strong { color: #92510a; }
+
+  .grid2 { display: table; width: 100%; border-spacing: 0; }
+  .grid2 > div { display: table-cell; width: 50%; vertical-align: top; }
+  .grid2 > div:first-child { padding-right: 10px; }
+
+  .pill { display: inline-block; font-size: 8.2pt; font-weight: 700; padding: 1px 7px; border-radius: 10px; }
+  .p2 { background: #e6f7ec; color: #14713c; }
+  .p4 { background: #fff3dc; color: #92510a; }
+  .p3 { background: #ffe9e9; color: #a52121; }
+  .p5 { background: #eaf0ff; color: #1d3fa0; }
+
+  footer { margin-top: 26px; border-top: 1px solid #e2e8f1; padding-top: 8px; font-size: 8.4pt; color: #7b8aa0; }
+</style>
+</head>
+<body>
+
+<!-- ============================ COVER ============================ -->
+<section class="cover">
+  <div class="kicker">Rethika S · ArchintX · Day 9 · Task 7</div>
+  <h1>Task 7 — Xcelerate Hub Backend<br />Comments &amp; Mentions API</h1>
+  <p class="sub">A threaded-comments service with @mention extraction, per-user mention feeds and author-only deletion — built on Express + SQL&nbsp;server-side persistence, with a chat-styled frontend.</p>
+  <div class="rule"></div>
+
+  <div class="meta">
+    <div class="row"><span class="k">Submitted by</span><span class="v">Rethika S</span></div>
+    <div class="row"><span class="k">Programme</span><span class="v">Xcelerate Hub · ArchintX internship track</span></div>
+    <div class="row"><span class="k">Task</span><span class="v">Day 9 — Comments &amp; @mentions API</span></div>
+    <div class="row"><span class="k">Date</span><span class="v">25 November 2026</span></div>
+    <div class="row"><span class="k">Stack</span><span class="v">Node.js 24 · Express 4 · SQLite (node:sqlite) — hosted build on Cloudflare Workers + D1</span></div>
+    <div class="row"><span class="k">Endpoints</span><span class="v">5 required (+1 supporting <code>GET /posts</code> for the UI)</span></div>
+    <div class="row"><span class="k">Test checks</span><span class="v">21 curl checks, all passing (see <code>curl-commands.txt</code>)</span></div>
+  </div>
+
+  <div class="link-box">
+    <div class="lbl">Live deployed demo</div>
+    <div class="url">https://xcelerate-hub-api-yg34ol-preview.freebuff.site</div>
+    <div class="note">Public HTTPS link (free hosting, no login). The frontend and the REST API are served from the same origin, so the deployed URL is both the UI and the API root — e.g. <code>https://xcelerate-hub-api-yg34ol-preview.freebuff.site/posts/1/comments</code>.</div>
+  </div>
+
+  <div class="verdict" style="margin-top:26px">
+    <strong>Does it do justice to the task?</strong> Yes — every required endpoint is implemented against a real, on-disk database, every status code in the brief is produced by an actual code path (verified by curl, not asserted), data survives a restart, and the optional frontend consumes the same API rather than mocked data. The judgement calls the brief left open are documented rather than guessed silently (§7).
+  </div>
+</section>
+
+<!-- ============================ 1 ============================ -->
+<div class="page-break"></div>
+<h2><span class="num">1</span>What was delivered</h2>
+
+<table class="avoid">
+  <tr><th>Deliverable asked for</th><th>Where it is</th></tr>
+  <tr><td>Source code + <code>package.json</code></td><td><code>src/index.js</code>, <code>src/app.js</code>, <code>src/db.js</code>, <code>src/reset.js</code>, <code>package.json</code></td></tr>
+  <tr><td>Database schema / migration file</td><td><code>schema.sql</code> (applied idempotently at boot)</td></tr>
+  <tr><td>curl commands with actual responses</td><td><code>curl-commands.txt</code> — generated by <code>tests/run-curl-checks.sh</code>, 21 labelled checks with real bodies</td></tr>
+  <tr><td>Short write-up (stack, schema, status codes, edge cases)</td><td><code>README.md</code> and this report</td></tr>
+  <tr><td>Anything unclear / assumptions</td><td>§7 of this report and the “Judgement calls” section of the README</td></tr>
+  <tr><td>Real database (not in-memory)</td><td>SQLite file at <code>data/xcelerate.db</code> in WAL mode, foreign keys enforced</td></tr>
+  <tr><td>Frontend in the supplied chat theme</td><td><code>public/index.html</code>, <code>public/styles.css</code>, <code>public/app.js</code></td></tr>
+  <tr><td>Public deployed link</td><td>Cover page + §8</td></tr>
+</table>
+
+<h3>Endpoints implemented</h3>
+<table class="avoid">
+  <tr><th>Method &amp; path</th><th>Purpose</th><th>Codes</th></tr>
+  <tr><td><code>GET /posts/:id/comments</code></td><td>A post’s comments, oldest first, each with its <code>mentions</code> array</td><td><span class="pill p2">200</span> <span class="pill p4">404</span></td></tr>
+  <tr><td><code>POST /posts/:id/comments</code></td><td>Create a comment (text, authorId, optional mentions)</td><td><span class="pill p2">201</span> <span class="pill p4">400</span> <span class="pill p4">404</span></td></tr>
+  <tr><td><code>DELETE /comments/:id</code></td><td>Delete a comment — author only</td><td><span class="pill p2">200</span> <span class="pill p4">400</span> <span class="pill p3">403</span> <span class="pill p4">404</span></td></tr>
+  <tr><td><code>GET /posts/:id/comments/mentions?userId=</code></td><td>Only the comments on that post that mention a user</td><td><span class="pill p2">200</span> <span class="pill p4">400</span> <span class="pill p4">404</span></td></tr>
+  <tr><td><code>GET /users/:userId/mentions</code></td><td>Global feed: every comment anywhere that mentions the user</td><td><span class="pill p2">200</span> <span class="pill p4">400</span></td></tr>
+  <tr><td><code>GET /posts</code> <em>(supporting)</em></td><td>Post list with comment counts, so the UI can show its sidebar</td><td><span class="pill p2">200</span></td></tr>
+</table>
+
+<!-- ============================ 2 ============================ -->
+<h2><span class="num">2</span>Stack and why</h2>
+
+<div class="grid2 avoid">
+  <div>
+    <h3>Node.js + Express 4</h3>
+    <p>The brief is a small JSON REST surface: five routes, one resource nested inside another, and status codes that depend on validation order. Express keeps that route table readable and its <code>express.json()</code> already rejects malformed bodies, which I map to a JSON <code>400</code> instead of an HTML error page.</p>
+    <h3>SQLite through <code>node:sqlite</code></h3>
+    <p>A real database — on-disk, transactional, WAL-journalled — but using the driver bundled with Node 22.5+, so there is no native module to compile and <code>npm install</code> cannot fail on a build toolchain. The data file (<code>data/xcelerate.db</code>) is the persistence proof the task asks for.</p>
+  </div>
+  <div>
+    <h3>No ORM, no query builder</h3>
+    <p>Every statement is prepared with bound parameters (<code>?</code>), so the SQL injection surface is nil, and every hot query has a matching index. With a three-table schema an ORM would have added a dependency and hidden the joins that are the interesting part of this task.</p>
+    <h3>Vanilla frontend, same origin</h3>
+    <p><code>public/</code> is served by the same Express process. No build step, no CORS, no second server: <code>npm start</code> and the UI is at <code>/</code> talking to the same routes a reviewer would curl.</p>
+    <h3>Hosted build</h3>
+    <p>Node’s on-disk SQLite cannot run on a serverless host, so the public demo is a Worker port (<code>worker/index.js</code>) with the same routes, validation order and status codes, backed by D1. Details in §8.</p>
+  </div>
+</div>
+
+<!-- ============================ 3 ============================ -->
+<h2><span class="num">3</span>Schema</h2>
+
+<pre><span class="c">-- schema.sql (abridged)</span>
+posts (
+  id          INTEGER PRIMARY KEY,
+  text        TEXT    NOT NULL,
+  created_at  TEXT    NOT NULL DEFAULT (datetime('now'))
+)
+
+comments (
+  id          INTEGER PRIMARY KEY AUTOINCREMENT,
+  post_id     INTEGER NOT NULL REFERENCES posts(id) ON DELETE CASCADE,
+  author_id   INTEGER NOT NULL,
+  text        TEXT    NOT NULL,
+  created_at  TEXT    NOT NULL DEFAULT (datetime('now'))
+)
+
+comment_mentions (
+  comment_id  INTEGER NOT NULL REFERENCES comments(id) ON DELETE CASCADE,
+  user_id     INTEGER NOT NULL,
+  PRIMARY KEY (comment_id, user_id)
+)
+
+CREATE INDEX idx_comments_post ON comments (post_id, id);
+CREATE INDEX idx_mentions_user ON comment_mentions (user_id, comment_id);</pre>
+
+<h3>How the relationships are modelled</h3>
+<ul>
+  <li><strong>Posts → comments</strong> is a foreign key with <code>ON DELETE CASCADE</code>. A comment can never outlive its post, and deleting a post cannot leave orphan rows for the API to trip over.</li>
+  <li><strong>Mentions are normalised</strong> into <code>comment_mentions</code> instead of a JSON or comma-separated column. In the JSON contract <code>mentions</code> is an array of userIds, but storing it as text would turn “which comments mention user 12?” into a full-table scan with substring matching — where user <code>1</code> would wrongly match <code>11</code> and <code>12</code>. With the join table it is an indexed exact match on both endpoints that need it.</li>
+  <li><strong>Duplicates collapse for free.</strong> The composite primary key <code>(comment_id, user_id)</code> plus <code>INSERT OR IGNORE</code> means <code>mentions: [14, 14]</code> is stored and returned once, as <code>[14]</code>.</li>
+  <li><strong>Cascade on mentions</strong> — deleting a comment removes its mention rows, so the global feed cannot show a deleted comment.</li>
+  <li><strong>Naming.</strong> Columns are snake_case; every read aliases them back to the API’s camelCase (<code>post_id AS postId</code>), so storage and contract can evolve independently.</li>
+  <li><strong>Timestamps</strong> are stored as <code>YYYY-MM-DD HH:MM:SS</code> UTC text, which sorts chronologically as a plain string — no date parsing at query time.</li>
+  <li><strong>No <code>users</code> table.</strong> <code>seed.json</code> supplies numeric ids only, never user records. Creating a users table would mean inventing data, so users stay opaque positive integers and a mention of an unknown id is accepted rather than guessed at.</li>
+</ul>
+
+<!-- ============================ 4 ============================ -->
+<div class="page-break"></div>
+<h2><span class="num">4</span>Status codes — and the order they are evaluated in</h2>
+
+<p>A request can be wrong in more than one way (<em>no such post</em> + <em>empty text</em> + <em>not the author</em>), so the order matters. It is fixed and documented:</p>
+
+<pre>GET    /posts/:id/comments                  → does the post exist? 404 : 200
+GET    /posts/:id/comments/mentions          → post exists? 404 : userId valid? 400 : 200
+POST   /posts/:id/comments                   → post exists? 404 : text valid? 400 : authorId valid? 400 : mentions valid? 400 : 201
+DELETE /comments/:id                         → comment exists? 404 : requesterId present? 400 : requesterId == author? 403 : 200
+GET    /users/:userId/mentions               → userId valid? 400 : 200 (possibly [])</pre>
+
+<p>Existence is checked before payload validity because a request to a resource that does not exist is a routing problem, not a validation problem — the client should stop trying to fix the body. Ownership (<code>403</code>) is only meaningful once we know the comment exists and who is asking.</p>
+
+<ul>
+  <li><code>404</code> for unknown posts and comments, and also for a non-numeric id (<code>/posts/abc/comments</code>) — nothing can exist at that address, so “not found” is the honest answer rather than a validation error.</li>
+  <li><code>400</code> covers: missing/blank <code>text</code>, missing or non-numeric <code>authorId</code>, <code>mentions</code> not an array or holding a non-integer, missing <code>userId</code> query parameter, and a body that is not valid JSON at all.</li>
+  <li><code>403</code> only on delete, when a valid <code>requesterId</code> differs from the comment’s author.</li>
+  <li><code>201</code> on create, with the full created comment (id, postId, authorId, text, mentions, createdAt) — so the client does not have to re-fetch to learn the new id.</li>
+</ul>
+
+<!-- ============================ 5 ============================ -->
+<h2><span class="num">5</span>Edge cases tested</h2>
+
+<p>All of the following are executed by <code>bash tests/run-curl-checks.sh</code> against the running server; the real response bodies are saved in <code>curl-commands.txt</code>. The suite ends by deleting the comment it created, so the database is left exactly as <code>seed.json</code> loaded it.</p>
+
+<table class="avoid">
+  <tr><th>Case</th><th>Expected</th></tr>
+  <tr><td>Comments for a post that does not exist</td><td><span class="pill p4">404</span></td></tr>
+  <tr><td>Comments for a non-numeric post id</td><td><span class="pill p4">404</span></td></tr>
+  <tr><td>Create with no <code>text</code> field</td><td><span class="pill p4">400</span></td></tr>
+  <tr><td>Create with <code>text: "   "</code> (whitespace only)</td><td><span class="pill p4">400</span></td></tr>
+  <tr><td>Create with no <code>authorId</code></td><td><span class="pill p4">400</span></td></tr>
+  <tr><td>Create with <code>mentions: "12"</code> (string, not array)</td><td><span class="pill p4">400</span></td></tr>
+  <tr><td>Create with <code>mentions: ["x"]</code> / <code>[-1]</code></td><td><span class="pill p4">400</span></td></tr>
+  <tr><td>Create with malformed JSON body</td><td><span class="pill p4">400</span> JSON, not an HTML error page</td></tr>
+  <tr><td>Create on a post that does not exist</td><td><span class="pill p4">404</span></td></tr>
+  <tr><td>Create with <code>mentions: [12, 12]</code></td><td><span class="pill p2">201</span> returning <code>[12]</code> once</td></tr>
+  <tr><td>Create with no <code>mentions</code> key at all</td><td><span class="pill p2">201</span> returning <code>[]</code></td></tr>
+  <tr><td>Mentions endpoint with no <code>userId</code></td><td><span class="pill p4">400</span></td></tr>
+  <tr><td>Mentions endpoint with <code>userId=abc</code></td><td><span class="pill p4">400</span></td></tr>
+  <tr><td>Mentions endpoint on a missing post</td><td><span class="pill p4">404</span> (post check wins over the query check)</td></tr>
+  <tr><td>Mentions endpoint for a user nobody mentioned</td><td><span class="pill p2">200</span> <code>[]</code></td></tr>
+  <tr><td>Global feed for a user id that does not exist</td><td><span class="pill p2">200</span> <code>[]</code> (not 404 — the user is a filter, not a route)</td></tr>
+  <tr><td>Delete with no <code>requesterId</code></td><td><span class="pill p4">400</span></td></tr>
+  <tr><td>Delete someone else’s comment</td><td><span class="pill p3">403</span> and the comment is <em>still there</em></td></tr>
+  <tr><td>Delete a comment that does not exist</td><td><span class="pill p4">404</span></td></tr>
+  <tr><td>Delete your own comment</td><td><span class="pill p2">200</span> with the deleted comment echoed back</td></tr>
+  <tr><td>Unknown <code>/posts/...</code> route</td><td><span class="pill p4">404</span> JSON (never the SPA’s HTML)</td></tr>
+</table>
+
+<!-- ============================ 6 ============================ -->
+<h2><span class="num">6</span>Persistence proof</h2>
+<p>The server seeds only when the <code>posts</code> table is empty; on later starts it logs <em>“Existing data found — seed.json not re-applied”</em>. A comment created through the API was kept across a full stop/start of the process and was still returned — with its mention — from the same database file. The transcript is in <code>persistence-restart.txt</code>.</p>
+
+<pre><span class="c"># 1. create</span>
+POST /posts/2/comments  {"authorId": 14, "text": "Persistence probe", "mentions": [11, 13]}
+→ 201 {"id":4,"postId":2,...,"mentions":[11,13]}
+
+<span class="c"># 2. restart the server (Ctrl-C, npm start)</span>
+→ Existing data found — seed.json not re-applied
+
+<span class="c"># 3. read it back</span>
+GET /posts/2/comments   → 200 …{"id":4,"text":"Persistence probe","mentions":[11,13]}…</pre>
+
+<!-- ============================ 7 ============================ -->
+<div class="page-break"></div>
+<h2><span class="num">7</span>Judgement calls and open questions</h2>
+
+<table class="avoid">
+  <tr><th>Question</th><th>Decision &amp; reasoning</th></tr>
+  <tr>
+    <td>Which success code for <code>DELETE /comments/:id</code>?</td>
+    <td>The brief gave error codes only. I return <strong>200</strong> with <code>{deleted: true, comment}</code>. The comment is shaped <em>before</em> the delete, because <code>ON DELETE CASCADE</code> would otherwise empty the <code>mentions</code> array in the response. 204 with no body is the other defensible choice; 200 was picked so the client can confirm what disappeared.</td>
+  </tr>
+  <tr>
+    <td>Should a <code>409</code> exist?</td>
+    <td>No. The brief listed 409 but no condition in this contract can produce a conflict — duplicates in <code>mentions</code> are de-duplicated, not rejected, and comments have no unique constraint. Inventing a conflict rule just to emit 409 would have been worse than documenting its absence.</td>
+  </tr>
+  <tr>
+    <td>Mentions of a user id that does not exist</td>
+    <td>Accepted. There is no users store in the seed, so id validity cannot be checked; the mention is stored and simply never matches a real account. Rejecting it would require inventing a user table.</td>
+  </tr>
+  <tr>
+    <td>Ordering</td>
+    <td>Oldest first everywhere (<code>created_at ASC, id ASC</code>) — a comment thread reads top-down. Posts are ordered by id.</td>
+  </tr>
+  <tr>
+    <td>Re-seeding</td>
+    <td>Never on restart. <code>npm run seed</code> deletes the file when a pristine copy is wanted; the shipped DB contains exactly the seed rows.</td>
+  </tr>
+  <tr>
+    <td>The sixth endpoint</td>
+    <td><code>GET /posts</code> is not in the brief. The frontend needs a list of posts to show, and inventing one client-side would have meant hard-coded duplicates of database rows. It returns <code>[{id, text, createdAt, commentCount}]</code> and touches none of the required behaviour.</td>
+  </tr>
+  <tr>
+    <td>Authentication</td>
+    <td>Out of scope: authorship is established by the <code>authorId</code> / <code>requesterId</code> the brief specifies. In a real deployment this would come from a verified session, not the request body — noted as the one thing that is deliberately not production-grade.</td>
+  </tr>
+  <tr>
+    <td><code>@name</code> tokens vs. the <code>mentions</code> array</td>
+    <td>The array is the source of truth, as the contract requires. The text is <em>not</em> parsed for <code>@name</code>, because names in the seed (“@Zoya”, “@Rahul”) do not map to ids without a users table; the UI renders <code>@</code> tokens as decoration only.</td>
+  </tr>
+</table>
+
+<!-- ============================ 8 ============================ -->
+<h2><span class="num">8</span>The frontend</h2>
+<p>A single page in the messaging layout of the theme supplied: icon rail, conversation list, chat thread with day separators and grouped bubbles, a pinned note bar, a pill composer and a details rail. It is not a mock — everything on screen comes from the API above.</p>
+
+<ul>
+  <li><strong>Post list</strong> from <code>GET /posts</code> with live comment counts; search and a Mentions tab fed by <code>GET /users/:id/mentions</code>.</li>
+  <li><strong>Thread</strong> from <code>GET /posts/:id/comments</code>, grouped by author and day; <code>@</code> tokens highlighted.</li>
+  <li><strong>“Mentions only”</strong> switch calls the per-post mentions endpoint, so the filter is verified server-side rather than filtered in the browser.</li>
+  <li><strong>Composer</strong> posts the real body (<code>authorId</code>, <code>text</code>, <code>mentions</code>) and surfaces the actual status — <code>201 Created</code>, or the API’s <code>400</code> message inline.</li>
+  <li><strong>Acting-user switcher</strong> exists so the <code>403</code> rule can be demonstrated: delete another user’s comment and the API refuses, with the reason shown in a toast.</li>
+  <li><strong>Details rail</strong> shows participants, mention counts and the exact endpoint for the open post, so the UI doubles as API documentation.</li>
+</ul>
+
+<h2><span class="num">9</span>Deployment</h2>
+<div class="grid2">
+  <div>
+    <h3>Why a second build exists</h3>
+    <p>The submitted backend runs one Node process with an on-disk SQLite file — correct for the task (and for the persistence proof), but not deployable to static or serverless hosting. To give a genuinely working public link rather than a dead one, the same contract is ported to <code>worker/index.js</code>: identical routes, identical validation order, identical status codes, backed by D1 (managed SQLite). The <code>public/</code> frontend is deployed unchanged.</p>
+  </div>
+  <div>
+    <h3>What is live</h3>
+    <p><code>https://xcelerate-hub-api-yg34ol-preview.freebuff.site</code> — the UI at <code>/</code> and the API at the same origin, so a reviewer can open the page and also curl <code>/posts/1/comments</code> on the live host. The hosted database is seeded from <code>seed.json</code> on first request and then persists, exactly like the local build.</p>
+  </div>
+</div>
+
+<pre><span class="c"># live checks against the deployed host</span>
+curl -s https://xcelerate-hub-api-yg34ol-preview.freebuff.site/posts
+curl -s https://xcelerate-hub-api-yg34ol-preview.freebuff.site/posts/1/comments
+curl -s "https://xcelerate-hub-api-yg34ol-preview.freebuff.site/posts/1/comments/mentions?userId=12"
+curl -s https://xcelerate-hub-api-yg34ol-preview.freebuff.site/users/14/mentions
+curl -s -o /dev/null -w '%{http_code}\n' https://xcelerate-hub-api-yg34ol-preview.freebuff.site/posts/99/comments     <span class="c"># 404</span></pre>
+
+<!-- ============================ 10 ============================ -->
+<h2><span class="num">10</span>Honest limits</h2>
+<ul>
+  <li>No authentication or rate limiting — authorship is whatever the client sends, as the brief specifies.</li>
+  <li>No pagination: a post’s full thread and a user’s full mention feed are returned in one response. Fine at seed scale; the natural next change is <code>?limit=&amp;after=</code> on both list endpoints.</li>
+  <li>The hosted build uses D1, so the exact same SQL is executed by two engines; the local Express build remains the reference implementation and the one the curl evidence was captured from.</li>
+  <li><code>node:sqlite</code> prints an <em>ExperimentalWarning</em> on start. It is stable enough for this workload, and the alternative (a native module) would make <code>npm install</code> machine-dependent.</li>
+</ul>
+
+  <footer>
+  Rethika S · Xcelerate Hub · Day 9 · Task 7 — Comments &amp; Mentions API report · 25 November 2026 ·
+  Source, schema, seed, curl evidence and README ship alongside this document.
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,178 @@
+Xcelerate Hub comments API — endpoint + error-case evidence
+Base URL: http://127.0.0.1:3000   Date: 2026-11-25 05:42:52 UTC
+
+==================================================================
+## 1. GET the post list with comment counts — expects 200
+------------------------------------------------------------------
+$ curl -s -w '\nHTTP %{http_code}\n' -X GET 'http://127.0.0.1:3000/posts'
+
+[{"id":1,"text":"Finished the React Hooks module today!","createdAt":"2026-11-25 05:42:41","commentCount":2},{"id":2,"text":"Pandas groupby finally clicked for me.","createdAt":"2026-11-25 05:42:41","commentCount":1}]
+HTTP 200
+
+==================================================================
+## 1b. GET a post's comments (oldest first) — expects 200
+------------------------------------------------------------------
+$ curl -s -w '\nHTTP %{http_code}\n' -X GET 'http://127.0.0.1:3000/posts/1/comments'
+
+[{"id":1,"postId":1,"authorId":11,"text":"Nice! @Zoya you should try it too.","mentions":[12],"createdAt":"2026-11-25 05:42:41"},{"id":2,"postId":1,"authorId":12,"text":"Already on it.","mentions":[],"createdAt":"2026-11-25 05:42:41"}]
+HTTP 200
+
+==================================================================
+## 2. GET comments of a post that does not exist — expects 404
+------------------------------------------------------------------
+$ curl -s -w '\nHTTP %{http_code}\n' -X GET 'http://127.0.0.1:3000/posts/999/comments'
+
+{"error":"Post not found"}
+HTTP 404
+
+==================================================================
+## 3. POST a comment with a mention — expects 201
+------------------------------------------------------------------
+$ curl -s -w '\nHTTP %{http_code}\n' -X POST -H 'Content-Type: application/json' -d '{"authorId":12,"text":"Welcome @Rahul, this thread is great.","mentions":[14]}' 'http://127.0.0.1:3000/posts/1/comments'
+
+{"id":4,"postId":1,"authorId":12,"text":"Welcome @Rahul, this thread is great.","mentions":[14],"createdAt":"2026-11-25 05:42:52"}
+HTTP 201
+
+==================================================================
+## 4. POST a comment without text — expects 400
+------------------------------------------------------------------
+$ curl -s -w '\nHTTP %{http_code}\n' -X POST -H 'Content-Type: application/json' -d '{"authorId":12}' 'http://127.0.0.1:3000/posts/1/comments'
+
+{"error":"Field \"text\" is required and must be a non-empty string"}
+HTTP 400
+
+==================================================================
+## 5. POST a comment with empty/whitespace text — expects 400
+------------------------------------------------------------------
+$ curl -s -w '\nHTTP %{http_code}\n' -X POST -H 'Content-Type: application/json' -d '{"authorId":12,"text":"   "}' 'http://127.0.0.1:3000/posts/1/comments'
+
+{"error":"Field \"text\" is required and must be a non-empty string"}
+HTTP 400
+
+==================================================================
+## 6. POST a comment without authorId — expects 400
+------------------------------------------------------------------
+$ curl -s -w '\nHTTP %{http_code}\n' -X POST -H 'Content-Type: application/json' -d '{"text":"No author on this one"}' 'http://127.0.0.1:3000/posts/1/comments'
+
+{"error":"Field \"authorId\" is required and must be a positive integer"}
+HTTP 400
+
+==================================================================
+## 7. POST with mentions that is not an array — expects 400
+------------------------------------------------------------------
+$ curl -s -w '\nHTTP %{http_code}\n' -X POST -H 'Content-Type: application/json' -d '{"authorId":12,"text":"Bad mentions shape","mentions":14}' 'http://127.0.0.1:3000/posts/1/comments'
+
+{"error":"Field \"mentions\" must be an array of userIds"}
+HTTP 400
+
+==================================================================
+## 8. POST to a post that does not exist — expects 404
+------------------------------------------------------------------
+$ curl -s -w '\nHTTP %{http_code}\n' -X POST -H 'Content-Type: application/json' -d '{"authorId":12,"text":"Ghost post","mentions":[]}' 'http://127.0.0.1:3000/posts/999/comments'
+
+{"error":"Post not found"}
+HTTP 404
+
+==================================================================
+## 9. POST with malformed JSON — expects 400
+------------------------------------------------------------------
+$ curl -s -w '\nHTTP %{http_code}\n' -X POST -H 'Content-Type: application/json' -d '{"authorId":12,"text":' 'http://127.0.0.1:3000/posts/1/comments'
+
+{"error":"Request body must be valid JSON"}
+HTTP 400
+
+==================================================================
+## 10. GET mentions on one post (?userId=12) — expects 200
+------------------------------------------------------------------
+$ curl -s -w '\nHTTP %{http_code}\n' -X GET 'http://127.0.0.1:3000/posts/1/comments/mentions?userId=12'
+
+[{"id":1,"postId":1,"authorId":11,"text":"Nice! @Zoya you should try it too.","mentions":[12],"createdAt":"2026-11-25 05:42:41"}]
+HTTP 200
+
+==================================================================
+## 11. GET inner mentions with no userId — expects 400
+------------------------------------------------------------------
+$ curl -s -w '\nHTTP %{http_code}\n' -X GET 'http://127.0.0.1:3000/posts/1/comments/mentions'
+
+{"error":"Query parameter \"userId\" is required and must be a positive integer"}
+HTTP 400
+
+==================================================================
+## 12. GET inner mentions with a non-numeric userId — expects 400
+------------------------------------------------------------------
+$ curl -s -w '\nHTTP %{http_code}\n' -X GET 'http://127.0.0.1:3000/posts/1/comments/mentions?userId=abc'
+
+{"error":"Query parameter \"userId\" is required and must be a positive integer"}
+HTTP 400
+
+==================================================================
+## 13. GET inner mentions on a missing post — expects 404
+------------------------------------------------------------------
+$ curl -s -w '\nHTTP %{http_code}\n' -X GET 'http://127.0.0.1:3000/posts/999/comments/mentions?userId=12'
+
+{"error":"Post not found"}
+HTTP 404
+
+==================================================================
+## 14. GET the global mentions feed for user 14 — expects 200
+------------------------------------------------------------------
+$ curl -s -w '\nHTTP %{http_code}\n' -X GET 'http://127.0.0.1:3000/users/14/mentions'
+
+[{"id":3,"postId":2,"postText":"Pandas groupby finally clicked for me.","authorId":13,"text":"@Rahul check this out.","createdAt":"2026-11-25 05:42:41","mentions":[14]},{"id":4,"postId":1,"postText":"Finished the React Hooks module today!","authorId":12,"text":"Welcome @Rahul, this thread is great.","createdAt":"2026-11-25 05:42:52","mentions":[14]}]
+HTTP 200
+
+==================================================================
+## 15. GET the global feed for a user with no mentions — expects 200 []
+------------------------------------------------------------------
+$ curl -s -w '\nHTTP %{http_code}\n' -X GET 'http://127.0.0.1:3000/users/999/mentions'
+
+[]
+HTTP 200
+
+==================================================================
+## 16. DELETE someone else's comment — expects 403
+------------------------------------------------------------------
+$ curl -s -w '\nHTTP %{http_code}\n' -X DELETE -H 'Content-Type: application/json' -d '{"requesterId":11}' 'http://127.0.0.1:3000/comments/2'
+
+{"error":"Only the comment author may delete this comment"}
+HTTP 403
+
+==================================================================
+## 17. DELETE a comment that does not exist — expects 404
+------------------------------------------------------------------
+$ curl -s -w '\nHTTP %{http_code}\n' -X DELETE -H 'Content-Type: application/json' -d '{"requesterId":12}' 'http://127.0.0.1:3000/comments/999'
+
+{"error":"Comment not found"}
+HTTP 404
+
+==================================================================
+## 18. DELETE with no requesterId in the body — expects 400
+------------------------------------------------------------------
+$ curl -s -w '\nHTTP %{http_code}\n' -X DELETE -H 'Content-Type: application/json' -d '{}' 'http://127.0.0.1:3000/comments/2'
+
+{"error":"Field \"requesterId\" is required and must be a positive integer"}
+HTTP 400
+
+==================================================================
+## 19. DELETE your own comment — expects 200
+------------------------------------------------------------------
+$ curl -s -w '\nHTTP %{http_code}\n' -X DELETE -H 'Content-Type: application/json' -d '{"requesterId":12}' 'http://127.0.0.1:3000/comments/4'
+
+{"deleted":true,"comment":{"id":4,"postId":1,"authorId":12,"text":"Welcome @Rahul, this thread is great.","mentions":[14],"createdAt":"2026-11-25 05:42:52"}}
+HTTP 200
+
+==================================================================
+## 20. GET the same post again after the delete — expects 200, comment 4 gone
+------------------------------------------------------------------
+$ curl -s -w '\nHTTP %{http_code}\n' -X GET 'http://127.0.0.1:3000/posts/1/comments'
+
+[{"id":1,"postId":1,"authorId":11,"text":"Nice! @Zoya you should try it too.","mentions":[12],"createdAt":"2026-11-25 05:42:41"},{"id":2,"postId":1,"authorId":12,"text":"Already on it.","mentions":[],"createdAt":"2026-11-25 05:42:41"}]
+HTTP 200
+
+==================================================================
+## 21. Cleanup — delete the comment created by check 3, restoring seed state
+------------------------------------------------------------------
+comments left on post 1: 2 (seed had 2)
+
+==================================================================
+Done.

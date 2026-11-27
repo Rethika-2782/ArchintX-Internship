@@ -1,0 +1,38 @@
+{
+  "board_name": "TaskFlow · Sprint 24",
+  "columns": [
+    {
+      "name": "Backlog",
+      "tasks": [
+        "Audit onboarding drop-off funnel",
+        "Draft empty-state copy for Workspaces",
+        "Research offline sync expectations",
+        "Map keyboard shortcuts for the editor"
+      ]
+    },
+    {
+      "name": "In Progress",
+      "tasks": [
+        "Rebuild board card component",
+        "Persist board state to localStorage",
+        "Tighten drag ghost feedback"
+      ]
+    },
+    {
+      "name": "In Review",
+      "tasks": [
+        "Column header count pills",
+        "Mobile stacking rules",
+        "Add-task input keyboard handling"
+      ]
+    },
+    {
+      "name": "Done",
+      "tasks": [
+        "Ship v2 color tokens",
+        "Fix nested scroll on long columns",
+        "Set up preview environment"
+      ]
+    }
+  ]
+}

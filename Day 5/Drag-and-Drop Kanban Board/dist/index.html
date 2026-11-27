@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TaskFlow — Board</title>
+  <meta name="description" content="TaskFlow board: a drag-and-drop Kanban built with plain HTML, CSS and JavaScript." />
+  <meta name="theme-color" content="#f4f5fa" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="TaskFlow home">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 6h10M4 12h16M4 18h7" />
+          </svg>
+        </span>
+        <span class="brand__name">TaskFlow</span>
+      </a>
+
+      <div class="topbar__meta">
+        <span class="save-state" id="save-state" role="status" aria-live="polite">
+          <span class="save-state__dot" aria-hidden="true"></span>
+          <span id="save-state-text">All changes saved locally</span>
+        </span>
+        <span class="avatar" aria-hidden="true">AX</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="board-head">
+        <div>
+          <p class="eyebrow">Board</p>
+          <h1 id="board-name">TaskFlow</h1>
+          <p class="board-head__sub" id="board-sub">Loading board…</p>
+        </div>
+        <div class="board-stats" aria-live="polite">
+          <div class="stat">
+            <span class="stat__value" id="stat-tasks">0</span>
+            <span class="stat__label">Tasks</span>
+          </div>
+          <div class="stat">
+            <span class="stat__value" id="stat-columns">0</span>
+            <span class="stat__label">Columns</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="board" id="board" aria-label="Kanban board"></section>
+
+      <p class="board-hint">
+        Drag a card onto another column to move it, or onto a card to reorder.
+        Press <kbd>Enter</kbd> in a column's field to add a task.
+      </p>
+    </main>
+
+    <footer class="footer">
+      <span>TaskFlow · Board state is stored in this browser</span>
+      <span>ArchintX · Web Development Task</span>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
